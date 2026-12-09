@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.env
+.env.local
+.env.*.local
+LINEAR_DESIGN_REFERENCE.md
+*.log

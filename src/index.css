@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #0b0c0e;
+  --bg-sidebar: #0e0f12;
+  --bg-surface: #111216;
+  --bg-surface-elevated: #16181e;
+  --bg-surface-active: #1d2028;
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(110, 123, 242, 0.42);
+  --text-primary: #eceeef;
+  --text-secondary: #9ba1a6;
+  --text-muted: #687076;
+  --accent-indigo: #6e7bf2;
+  --accent-indigo-bright: #8591ff;
+  --accent-blue: #4ea8ff;
+  --space-page-x: 24px;
+  --space-page-y: 24px;
+  --sidebar-width: 236px;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* Linear-calibrated surface cards */
+.cp-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 1px 3px rgba(0, 0, 0, 0.22);
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-card-interactive {
+  position: relative;
+  cursor: pointer;
+}
+
+.cp-glass {
+  background-color: rgba(11, 12, 14, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle Linear-like atmospheric top edge (restrained, never flashy) */
+.cp-hero-glow {
+  background:
+    radial-gradient(60% 75% at 50% -15%, rgba(110, 123, 242, 0.09) 0%, transparent 72%),
+    var(--bg-surface);
+}
+
+.cp-linear-secondary-btn {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Interactive row hover polish */
+.cp-row {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+/* Responsive page container driven by explicit media queries */
+.cp-main-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-page-y) var(--space-page-x);
+}
+
+/* Hover capabilities only on pointer devices (prevents sticky hover on phones/tablets) */
+@media (hover: hover) and (pointer: fine) {
+  .cp-card-interactive:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-surface-elevated);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 8px 24px -12px rgba(0, 0, 0, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .cp-row:hover {
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .cp-btn-hover:hover {
+    transform: translateY(-0.5px);
+  }
+
+  .cp-pill-hover:hover {
+    border-color: rgba(167, 139, 250, 0.65);
+    background-color: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 6px 18px -6px rgba(139, 92, 246, 0.55);
+  }
+}
+
+/* Active tactile press on all devices */
+.cp-btn-hover:active {
+  transform: scale(0.98);
+}
+
+/* ===== Explicit Multi-Device Media Queries ===== */
+
+/* Extra-small phones (< 480px) */
+@media (max-width: 479px) {
+  :root {
+    --space-page-x: 12px;
+    --space-page-y: 14px;
+  }
+
+  body {
+    font-size: 13.5px;
+  }
+
+  .cp-main-container {
+    padding-bottom: 84px; /* Clearance for mobile bottom navigation bar */
+  }
+
+  .cp-touch-target {
+    min-height: 40px;
+  }
+}
+
+/* Standard mobile devices (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  :root {
+    --space-page-x: 16px;
+    --space-page-y: 18px;
+  }
+
+  .cp-main-container {
+    padding-bottom: 84px;
+  }
+}
+
+/* Tablets (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --space-page-x: 24px;
+    --space-page-y: 22px;
+  }
+
+  .cp-main-container {
+    padding-bottom: 80px;
+  }
+}
+
+/* Laptops (1024px - 1279px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root {
+    --sidebar-width: 224px;
+    --space-page-x: 24px;
+    --space-page-y: 22px;
+  }
+}
+
+/* Desktops (1280px - 1535px) */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  :root {
+    --sidebar-width: 236px;
+    --space-page-x: 32px;
+    --space-page-y: 26px;
+  }
+}
+
+/* Wide & Ultrawide Displays (>= 1536px) */
+@media (min-width: 1536px) {
+  :root {
+    --sidebar-width: 248px;
+    --space-page-x: 40px;
+    --space-page-y: 30px;
+  }
+
+  .cp-main-container {
+    max-width: 1400px;
+  }
+}
+
+/* Accessibility: honor OS reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

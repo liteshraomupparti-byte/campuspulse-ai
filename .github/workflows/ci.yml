@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    name: Typecheck, Build & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript strict check & Vite production build
+        run: npm run build
+
+      - name: Verify no secret keys leaked into dist/
+        run: |
+          if grep -R -E "sk-or-v1-|gsk_|AIzaSy|AQ\.Ab8" dist/ ; then
+            echo "ERROR: Potential API key detected in built client bundle!"
+            exit 1
+          fi
+          echo "Client bundle clean — zero secret patterns found."
