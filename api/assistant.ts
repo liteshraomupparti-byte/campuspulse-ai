@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleAssistantRequest } from '../server/aiService';
+import { handleAssistantRequest } from '../server/aiService.js';
 
 interface VercelRequest extends IncomingMessage {
   body?: Record<string, unknown> | string;

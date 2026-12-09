@@ -8,6 +8,7 @@
 
 An AI-powered campus intelligence workspace crafted with Linear-grade dark obsidian precision—unifying circular PDF/TXT extraction, grounded academic Q&A with page citations, interactive deadline analytics, and campus knowledge into one fast, responsive web application.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://campuspulse-ai-sigma.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7C3AED?style=flat-square)](./LICENSE)
 [![CI](https://github.com/liteshraomupparti-byte/campuspulse-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/liteshraomupparti-byte/campuspulse-ai/actions/workflows/ci.yml)
 [![React 19](https://img.shields.io/badge/React-19-111216?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
